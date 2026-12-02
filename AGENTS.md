@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 Feature screens use dedicated TanStack route files and existing offline domain logic in `src/lib` to keep navigation shareable and data local.
+
+The Capacitor Android app uses a separate Vite client entry that reuses the route tree and writes to `dist/android`; TanStack Start remains the web deployment because Android needs a local root `index.html`.

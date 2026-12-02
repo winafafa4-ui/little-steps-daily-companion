@@ -65,7 +65,7 @@ function Goals() {
               <span className={milestone.done ? "text-muted-foreground line-through" : "text-foreground"}>{milestone.title}</span>
             </label>)}
           </div>
-          <div className="mt-3 flex gap-2"><input value={milestoneDraft[goal.id] ?? ""} onChange={(event) => setMilestoneDraft((current) => ({ ...current, [goal.id]: event.target.value }))} onKeyDown={(event) => { if (event.key === "Enter" && milestoneDraft[goal.id]?.trim()) { addMilestone(goal.id, milestoneDraft[goal.id]); setMilestoneDraft((current) => ({ ...current, [goal.id]: "" })); } }} className={inputCls} placeholder="Add a milestone" /><PrimaryButton onClick={() => { const text = milestoneDraft[goal.id] ?? ""; if (text.trim()) addMilestone(goal.id, text); setMilestoneDraft((current) => ({ ...current, [goal.id]: "" })); }}>Add</PrimaryButton></div>
+          <div className="mt-3 flex gap-2"><input value={milestoneDraft[goal.id] ?? ""} onChange={(event) => setMilestoneDraft((current) => ({ ...current, [goal.id]: event.target.value }))} onKeyDown={(event) => { const text = milestoneDraft[goal.id] ?? ""; if (event.key === "Enter" && text.trim()) { addMilestone(goal.id, text); setMilestoneDraft((current) => ({ ...current, [goal.id]: "" })); } }} className={inputCls} placeholder="Add a milestone" /><PrimaryButton onClick={() => { const text = milestoneDraft[goal.id] ?? ""; if (text.trim()) addMilestone(goal.id, text); setMilestoneDraft((current) => ({ ...current, [goal.id]: "" })); }}>Add</PrimaryButton></div>
           {goal.notes && <p className="mt-3 whitespace-pre-wrap border-t border-border pt-3 text-xs text-muted-foreground">{goal.notes}</p>}
         </Card>)}
       </div>}

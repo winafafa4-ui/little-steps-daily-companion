@@ -17,7 +17,7 @@ function Challenges() {
   const [name, setName] = useState("");
   const [days, setDays] = useState(7);
   const [reward, setReward] = useState("");
-  const active = state.challengeInstances.filter(isChallengeActive);
+  const active = state.challengeInstances.filter((challenge) => isChallengeActive(challenge));
   const past = state.challengeInstances.filter((challenge) => !isChallengeActive(challenge));
 
   function createCustom() {

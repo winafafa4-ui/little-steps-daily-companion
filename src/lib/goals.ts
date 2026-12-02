@@ -1,11 +1,15 @@
 // Goal & personal growth planner: yearly / monthly / weekly goals,
 // milestones, deadlines, habit connections.
 
-import type { Goal } from "./model";
+import type { Goal, Milestone } from "./model";
 import { newId, setState, snapshot } from "./store";
 import { awardXp } from "./gamify";
 
-export function createGoal(input: Pick<Goal, "title" | "horizon" | "deadline" | "category" | "habitIds" | "milestones" | "notes">): Goal {
+type NewGoal = Omit<Pick<Goal, "title" | "horizon" | "deadline" | "category" | "habitIds" | "milestones" | "notes">, "milestones"> & {
+  milestones: Array<Omit<Milestone, "id">>;
+};
+
+export function createGoal(input: NewGoal): Goal {
   const goal: Goal = { ...input, milestones: input.milestones.map((m) => ({ ...m, id: newId() })), id: newId(), createdAt: Date.now(), completedAt: null };
   setState((d) => {
     d.goals.push(goal);

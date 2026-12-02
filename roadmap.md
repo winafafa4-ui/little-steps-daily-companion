@@ -1,3 +1,5 @@
-- [ ] Add Routine Mode, Academy, Challenges, Goals, Bad Habit Breaker, and Settings screens.
-- [ ] Replace More placeholders and complete Progress with data-backed achievements and timeline.
-- [ ] Fix route/type errors, page metadata, and verify routing plus key offline workflows.
+- [ ] Fix remaining preview/type errors; verify app routes, metadata, and key offline workflows.
+- [ ] Verify Progress and the currently implemented feature screens use only real local data.
+- [ ] Prepare a Capacitor 9 Android project, static web build, icons, and Android Studio instructions.
+- [ ] Use a new initial Google Play package ID: `com.littlesteps.disciplinehabitbuilder`; flag that Play Console must confirm it is unclaimed before first release.
+- [ ] Document store submission requirements and verify available Android build tooling.
