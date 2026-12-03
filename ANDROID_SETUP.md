@@ -10,7 +10,7 @@ The package ID is a new choice because there was no existing Play Console ID. Go
 
 ## Build and open in Android Studio
 
-Requirements: Node.js 22 or newer, Bun (or equivalent package install), and Android Studio with the Android SDK required by Capacitor 9.
+Requirements: Node.js 24 or newer (required by Capacitor 9), Bun (or equivalent package install), and Android Studio with the Android SDK required by Capacitor 9.
 
 1. Install project packages: `bun install`
 2. Build the bundled offline app and copy it to Android: `bun run android:sync`

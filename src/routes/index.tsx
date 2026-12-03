@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Card, Page, Ring } from "@/components/app/bits";
 import { useAppState } from "@/lib/store";
-import { dailyScore, levelFor } from "@/lib/gamify";
+import { dailyScore, hasDailyScoreInputs, levelFor } from "@/lib/gamify";
 import { habitsDueOn, isDone, toggleHabit } from "@/lib/habits";
 import { greeting, todayISO, fmtLong } from "@/lib/dates";
 import { topThree, toggleTask } from "@/lib/tasks";
@@ -53,9 +53,11 @@ function Home() {
           <div className="min-w-0 flex-1">
             <div className="font-medium text-foreground">Today's discipline score</div>
             <p className="text-xs text-muted-foreground">
-              {due.length === 0
-                ? "Add habits to start scoring your days."
-                : `${doneToday.length} of ${due.length} habits done · present is enough, perfect is not required.`}
+              {due.length > 0
+                ? `${doneToday.length} of ${due.length} habits done · present is enough, perfect is not required.`
+                : hasDailyScoreInputs(state, today)
+                  ? "Today's score reflects your routines and top priorities."
+                  : "Add habits, routines, or top priorities to start scoring your days."}
             </p>
           </div>
         </div>

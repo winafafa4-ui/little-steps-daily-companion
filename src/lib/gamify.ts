@@ -33,24 +33,40 @@ export interface Achievement {
   check(state: AppState): boolean;
 }
 
+export function hasDailyScoreInputs(state: AppState, date: string): boolean {
+  return (
+    habitsDueOn(state, date).length > 0 ||
+    state.routines.some((routine) => routine.steps.length > 0) ||
+    state.tasks.some((task) => task.date === date && task.isTop)
+  );
+}
+
 const dayScore = (state: AppState, date: string): number => {
-  // lightweight replica of the dashboard score for achievement checks
+  const components: { score: number; weight: number }[] = [];
   const due = habitsDueOn(state, date);
-  const done = due.filter((h) => isDone(h, state.habitLogs[h.id], date)).length;
-  const habitPart = due.length ? done / due.length : 0.5;
-  let routinePart = 0.5;
-  const routines = state.routines;
+  if (due.length > 0) {
+    const done = due.filter((habit) => isDone(habit, state.habitLogs[habit.id], date)).length;
+    components.push({ score: done / due.length, weight: 50 });
+  }
+
+  const routines = state.routines.filter((routine) => routine.steps.length > 0);
   if (routines.length) {
     let total = 0;
-    for (const r of routines) {
-      const steps = r.steps.length || 1;
-      total += Math.min(1, (state.routineLogs[r.id]?.[date]?.length ?? 0) / steps);
+    for (const routine of routines) {
+      total += Math.min(1, (state.routineLogs[routine.id]?.[date]?.length ?? 0) / routine.steps.length);
     }
-    routinePart = total / routines.length;
+    components.push({ score: total / routines.length, weight: 30 });
   }
+
   const tops = state.tasks.filter((t) => t.date === date && t.isTop);
-  const taskPart = tops.length ? tops.filter((t) => t.done).length / tops.length : 0.5;
-  return Math.round((habitPart * 0.5 + routinePart * 0.3 + taskPart * 0.2) * 100);
+  if (tops.length > 0) {
+    components.push({ score: tops.filter((task) => task.done).length / tops.length, weight: 20 });
+  }
+
+  const totalWeight = components.reduce((total, component) => total + component.weight, 0);
+  if (totalWeight === 0) return 0;
+  const weightedScore = components.reduce((total, component) => total + component.score * component.weight, 0);
+  return Math.round((weightedScore / totalWeight) * 100);
 };
 
 /** The daily discipline score (0–100) shown on the dashboard and in progress reports. */
@@ -98,7 +114,8 @@ export function checkAchievements(): string[] {
   const today = todayISO();
   setState((d) => {
     for (const id of newly) {
-      const a = ACHIEVEMENTS.find((x) => x.id === id)!;
+      const a = ACHIEVEMENTS.find((x) => x.id === id);
+      if (!a) continue;
       d.unlockedAchievements[id] = today;
       d.timeline.push({ id: newId(), at: Date.now(), kind: "achievement", title: `Badge unlocked: ${a.name}`, detail: a.description });
     }

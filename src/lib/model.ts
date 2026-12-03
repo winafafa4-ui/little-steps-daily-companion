@@ -208,7 +208,7 @@ export function levelFor(xp: number) {
     const lvl = LEVELS[i];
     if (lvl && xp >= lvl.minXp) idx = i;
   }
-  const current = LEVELS[idx] ?? LEVELS[0]!;
+  const current = LEVELS[idx] ?? { name: "Beginner", minXp: 0 };
   const next = LEVELS[idx + 1];
   const base = current.minXp;
   const progress = next ? (xp - base) / (next.minXp - base) : 1;
